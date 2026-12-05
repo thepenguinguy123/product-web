@@ -18,10 +18,11 @@ Then open http://localhost:5173
 - **Change order status in admin** – dropdown in /admin/orders; cancelling an order returns stock.
 - **Admin overview** – /admin/overview shows total revenue (non-cancelled orders), order count, and devices with stock ≤ 3.
 - **Delete product in admin** – with confirmation modal.
+- **Order lookup** – /orders/lookup: customer enters phone number to see all their orders with status and totals.
 
 ## Not finished
 
-- Order lookup page (customer enters phone to see their orders) — not built.
+All extras from the requirements have been built.
 
 ## Setup notes
 
