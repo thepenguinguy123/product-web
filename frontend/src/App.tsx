@@ -10,6 +10,8 @@ import AdminProducts from './pages/AdminProducts'
 import AdminOrders from './pages/AdminOrders'
 import AdminOverview from './pages/AdminOverview'
 import OrderLookup from './pages/OrderLookup'
+import AdminLogin from './pages/AdminLogin'
+import AdminGuard from './components/AdminGuard'
 import { type CartItem, loadCart, saveCart, addToCart } from './cart'
 
 export default function App() {
@@ -41,9 +43,10 @@ export default function App() {
           <Route path="/cart" element={<Cart cart={cart} setCart={setCart} />} />
           <Route path="/checkout" element={<Checkout cart={cart} setCart={setCart} setLastOrder={handleSetLastOrder} />} />
           <Route path="/confirmation" element={<Confirmation orderCode={lastOrderCode} orderTotal={lastOrderTotal} />} />
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="/admin/orders" element={<AdminOrders />} />
-          <Route path="/admin/overview" element={<AdminOverview />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/products" element={<AdminGuard><AdminProducts /></AdminGuard>} />
+          <Route path="/admin/orders" element={<AdminGuard><AdminOrders /></AdminGuard>} />
+          <Route path="/admin/overview" element={<AdminGuard><AdminOverview /></AdminGuard>} />
           <Route path="/orders/lookup" element={<OrderLookup />} />
         </Routes>
       </div>

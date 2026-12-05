@@ -1,3 +1,5 @@
+import { authHeaders } from './auth'
+
 const BASE = '/api'
 
 export interface Product {
@@ -66,7 +68,7 @@ export async function getProduct(id: string): Promise<Product> {
 export async function createProduct(data: Omit<Product, 'id'>): Promise<Product> {
   const res = await fetch(`${BASE}/products`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify(data),
   })
   if (!res.ok) throw new Error('Failed to create product')
@@ -76,7 +78,7 @@ export async function createProduct(data: Omit<Product, 'id'>): Promise<Product>
 export async function updateProduct(id: string, data: Omit<Product, 'id'>): Promise<Product> {
   const res = await fetch(`${BASE}/products/${id}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify(data),
   })
   if (!res.ok) throw new Error('Failed to update product')
@@ -84,7 +86,7 @@ export async function updateProduct(id: string, data: Omit<Product, 'id'>): Prom
 }
 
 export async function deleteProduct(id: string): Promise<void> {
-  await fetch(`${BASE}/products/${id}`, { method: 'DELETE' })
+  await fetch(`${BASE}/products/${id}`, { method: 'DELETE', headers: authHeaders() })
 }
 
 export async function getMeta(): Promise<Meta> {
@@ -115,7 +117,7 @@ export async function createOrder(data: OrderRequest): Promise<Order> {
 }
 
 export async function getOrders(): Promise<Order[]> {
-  const res = await fetch(`${BASE}/orders`)
+  const res = await fetch(`${BASE}/orders`, { headers: authHeaders() })
   if (!res.ok) throw new Error('Failed to fetch orders')
   return res.json()
 }
@@ -123,7 +125,7 @@ export async function getOrders(): Promise<Order[]> {
 export async function updateOrderStatus(id: string, status: string): Promise<Order> {
   const res = await fetch(`${BASE}/orders/${id}/status`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify({ status }),
   })
   if (!res.ok) throw new Error('Failed to update status')
@@ -131,7 +133,7 @@ export async function updateOrderStatus(id: string, status: string): Promise<Ord
 }
 
 export async function getAdminOverview() {
-  const res = await fetch(`${BASE}/admin/overview`)
+  const res = await fetch(`${BASE}/admin/overview`, { headers: authHeaders() })
   if (!res.ok) throw new Error('Failed to fetch overview')
   return res.json()
 }

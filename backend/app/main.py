@@ -1,11 +1,13 @@
 from pathlib import Path
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from .db import init_db, engine, products
 from .routes.products import router as products_router
 from .routes.orders import router as orders_router
+from .auth import router as auth_router
+from .auth import get_current_admin
 
 SEED_DIR = Path(__file__).parent.parent.parent / "seed"
 
@@ -21,6 +23,7 @@ app.add_middleware(
 # Serve seed images
 app.mount("/images", StaticFiles(directory=str(SEED_DIR / "images")), name="images")
 
+app.include_router(auth_router)
 app.include_router(products_router)
 app.include_router(orders_router)
 
@@ -74,12 +77,11 @@ def get_meta():
 
 
 @app.get("/api/admin/overview")
-def admin_overview():
+def admin_overview(_: str = Depends(get_current_admin)):
     from sqlalchemy import select, func
     from .db import orders as orders_table, order_lines as ol_table, products as products_table
 
     with engine.connect() as conn:
-        # Revenue = sum of totals not cancelled
         revenue_rows = conn.execute(
             select(orders_table.c.total).where(orders_table.c.status != "Cancelled")
         ).fetchall()

@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { cartCount } from '../cart'
 import type { CartItem } from '../cart'
+import { getToken, clearToken } from '../auth'
 
 interface Props {
   cart: CartItem[]
@@ -8,6 +9,15 @@ interface Props {
 
 export default function Header({ cart }: Props) {
   const count = cartCount(cart)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const isAdmin = location.pathname.startsWith('/admin')
+  const loggedIn = !!getToken()
+
+  function handleLogout() {
+    clearToken()
+    navigate('/admin/login')
+  }
   return (
     <header style={{
       background: '#fff',
@@ -64,6 +74,13 @@ export default function Header({ cart }: Props) {
             )}
           </Link>
           <Link to="/admin/products" style={{ color: '#118AB2', textDecoration: 'none', fontWeight: 500, fontSize: 14 }}>Admin</Link>
+          {isAdmin && loggedIn && (
+            <button onClick={handleLogout} style={{
+              background: 'none', border: '1.5px solid #EF476F', borderRadius: 6,
+              color: '#EF476F', cursor: 'pointer', fontSize: 13, fontWeight: 600,
+              padding: '4px 12px', fontFamily: "'Instrument Sans', sans-serif",
+            }}>Đăng xuất</button>
+          )}
         </nav>
       </div>
     </header>

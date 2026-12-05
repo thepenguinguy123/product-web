@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy import select, insert, update
 from pydantic import BaseModel
 from typing import List
@@ -7,6 +7,7 @@ import datetime
 
 from ..db import engine, orders, order_lines, products
 from ..rules import calc_total, check_stock
+from ..auth import get_current_admin
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
@@ -29,7 +30,7 @@ def row_to_dict(row):
 
 
 @router.get("")
-def list_orders():
+def list_orders(_: str = Depends(get_current_admin)):
     with engine.connect() as conn:
         order_rows = conn.execute(
             select(orders).order_by(orders.c.created_at.desc())
@@ -154,7 +155,7 @@ def lookup_orders_by_phone(phone: str):
 
 
 @router.patch("/{order_id}/status")
-def update_order_status(order_id: str, body: dict):
+def update_order_status(order_id: str, body: dict, _: str = Depends(get_current_admin)):
     new_status = body.get("status")
     valid = {"New", "Shipping", "Completed", "Cancelled"}
     if new_status not in valid:

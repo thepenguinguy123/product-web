@@ -5,6 +5,7 @@ from typing import Optional
 import uuid
 
 from ..db import engine, products
+from ..auth import get_current_admin
 
 router = APIRouter(prefix="/api/products", tags=["products"])
 
@@ -50,7 +51,7 @@ def get_product(product_id: str):
 
 
 @router.post("", status_code=201)
-def create_product(data: ProductIn):
+def create_product(data: ProductIn, _: str = Depends(get_current_admin)):
     new_id = "p" + uuid.uuid4().hex[:8]
     record = {
         "id": new_id,
@@ -69,7 +70,7 @@ def create_product(data: ProductIn):
 
 
 @router.put("/{product_id}")
-def update_product(product_id: str, data: ProductIn):
+def update_product(product_id: str, data: ProductIn, _: str = Depends(get_current_admin)):
     with engine.begin() as conn:
         row = conn.execute(select(products).where(products.c.id == product_id)).fetchone()
         if not row:
@@ -90,6 +91,6 @@ def update_product(product_id: str, data: ProductIn):
 
 
 @router.delete("/{product_id}", status_code=204)
-def delete_product(product_id: str):
+def delete_product(product_id: str, _: str = Depends(get_current_admin)):
     with engine.begin() as conn:
         conn.execute(delete(products).where(products.c.id == product_id))
