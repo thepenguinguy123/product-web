@@ -1,5 +1,10 @@
 # Take Ownership – Submission
 
+## Team members
+
+- Trần Lê Hải
+- Cao Xuân Nhật Hưng
+
 ## App URL
 
 Run locally with:
@@ -19,13 +24,15 @@ Then open http://localhost:5173
 - **Admin overview** – /admin/overview shows total revenue (non-cancelled orders), order count, and devices with stock ≤ 3.
 - **Delete product in admin** – with confirmation modal.
 - **Order lookup** – /orders/lookup: customer enters phone number to see all their orders with status and totals.
+- **JWT authentication for admin** – admin routes require login at /admin/login (username: `admin`, password: `admin123`).
 
 ## Not finished
 
-All extras from the requirements have been built.
+All required features and extras from the requirements have been built.
 
 ## Setup notes
 
 - Google Fonts are loaded from the internet (Instrument Sans, Instrument Serif, JetBrains Mono). The app works offline but falls back to system fonts.
 - `npm run seed` resets to the 10 sample products and clears all orders.
 - Playwright e2e uses `channel: 'chrome'` and starts both servers automatically via `webServer` config.
+- Admin login: username `admin`, password `admin123`. Override with env vars `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (bcrypt), `JWT_SECRET`.
