@@ -36,6 +36,7 @@ export default function Header({ cart }: Props) {
         </Link>
         <nav style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
           <Link to="/" style={{ color: '#073B4C', textDecoration: 'none', fontWeight: 500 }}>Cửa hàng</Link>
+          <Link to="/orders/lookup" style={{ color: '#073B4C', textDecoration: 'none', fontWeight: 500 }}>Tra cứu đơn</Link>
           <Link to="/cart" style={{
             color: '#073B4C',
             textDecoration: 'none',

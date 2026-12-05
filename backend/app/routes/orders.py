@@ -123,6 +123,36 @@ def create_order(data: OrderIn):
     return get_order(order_id)
 
 
+@router.get("/lookup/by-phone")
+def lookup_orders_by_phone(phone: str):
+    if not phone:
+        raise HTTPException(status_code=400, detail="Phone number is required")
+    with engine.connect() as conn:
+        order_rows = conn.execute(
+            select(orders)
+            .where(orders.c.customer_phone == phone)
+            .order_by(orders.c.created_at.desc())
+        ).fetchall()
+        if not order_rows:
+            return []
+        order_ids = [row._mapping["id"] for row in order_rows]
+        line_rows = conn.execute(
+            select(order_lines).where(order_lines.c.order_id.in_(order_ids))
+        ).fetchall()
+
+    lines_by_order = {}
+    for lr in line_rows:
+        d = row_to_dict(lr)
+        lines_by_order.setdefault(d["order_id"], []).append(d)
+
+    result = []
+    for or_ in order_rows:
+        d = row_to_dict(or_)
+        d["lines"] = lines_by_order.get(d["id"], [])
+        result.append(d)
+    return result
+
+
 @router.patch("/{order_id}/status")
 def update_order_status(order_id: str, body: dict):
     new_status = body.get("status")

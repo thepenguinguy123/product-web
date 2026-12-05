@@ -9,6 +9,7 @@ import Confirmation from './pages/Confirmation'
 import AdminProducts from './pages/AdminProducts'
 import AdminOrders from './pages/AdminOrders'
 import AdminOverview from './pages/AdminOverview'
+import OrderLookup from './pages/OrderLookup'
 import { type CartItem, loadCart, saveCart, addToCart } from './cart'
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/overview" element={<AdminOverview />} />
+          <Route path="/orders/lookup" element={<OrderLookup />} />
         </Routes>
       </div>
     </BrowserRouter>

@@ -135,3 +135,9 @@ export async function getAdminOverview() {
   if (!res.ok) throw new Error('Failed to fetch overview')
   return res.json()
 }
+
+export async function lookupOrdersByPhone(phone: string): Promise<Order[]> {
+  const res = await fetch(`${BASE}/orders/lookup/by-phone?phone=${encodeURIComponent(phone)}`)
+  if (!res.ok) throw new Error('Failed to lookup orders')
+  return res.json()
+}
